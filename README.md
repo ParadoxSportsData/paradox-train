@@ -4,15 +4,26 @@ NFL win-probability model training service. Fetches play-by-play data from nflfa
 
 ## Architecture
 
-```
-nfl_data_py.import_pbp_data(seasons)
-        ↓ pandas DataFrame (~550k plays, 16 seasons)
-paradox_train/ml/era.py        determine_ot_era(season, week) → OTEra
-paradox_train/ml/features.py   extract_features() → features_to_array()
-        ↓ numpy feature matrix (11 features, scrimmage plays only)
-paradox_train/ml/train.py      XGBClassifier, game-based 80/20 split
-        ↓
-artifacts/model.pkl + training_metadata.json
+```mermaid
+flowchart TD
+    Source["nfl_data_py\nimport_pbp_data(seasons)"]
+    PBP["pandas DataFrame\n~550k plays, 16 seasons"]
+    Filter["filter: scrimmage plays only\n(drop kickoffs, timeouts, markers)"]
+    Era["paradox_train/ml/era.py\ndetermine_ot_era(season, week) → OTEra"]
+    Feat["paradox_train/ml/features.py\nextract_features() → 11-feature array"]
+    Split["game-based 80/20 split\nby game_id — prevents data leakage"]
+    Train["paradox_train/ml/train.py\nXGBClassifier.fit()"]
+    Artifacts["artifacts/\nmodel.pkl · training_metadata.json"]
+    Deploy["cp model.pkl → paradox-predict/ml/\nrestart paradox-predict"]
+
+    Source --> PBP
+    PBP --> Filter
+    Filter --> Era
+    Era --> Feat
+    Feat --> Split
+    Split --> Train
+    Train --> Artifacts
+    Artifacts --> Deploy
 ```
 
 ## Features (11)
