@@ -15,11 +15,11 @@ class OTEra(str, Enum):
     CURRENT = "CURRENT"
 
 
-def determine_ot_era(season: int, week: int) -> OTEra:
-    """Return the OT era in effect for a given NFL season and week.
+def determine_ot_era(season: int) -> OTEra:
+    """Return the OT era in effect for a given NFL season.
 
-    Playoffs adopted modified rules in 2022 (week >= 19). Regular season
-    adopted them in 2022 as well, making 2022 a clean cutover for all games.
+    2022 is a clean cutover for all games — playoffs and regular season both
+    adopted the guaranteed-possession rule that year.
     """
     if season >= 2022:
         return OTEra.CURRENT
