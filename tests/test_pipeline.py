@@ -323,9 +323,9 @@ def test_regression_down18_q2_below_40_percent():
     """94% bug regression: a team down 18 at halftime must not show ~94% WP.
 
     Uses the model.pkl from paradox-predict. The current model was trained on
-    paradox-platform's feature set (11 features, specific order).
+    the standard feature set (11 features, specific order).
 
-    Feature order (paradox-platform convention):
+    Feature order:
       score_differential, seconds_remaining, yardline_100, down, ydstogo,
       is_home_possession, is_sudden_death_era, is_modified_era,
       is_modified_short_era, is_guaranteed_era, is_sudden_death_active

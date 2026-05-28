@@ -94,7 +94,7 @@ Place under the section header that matches the topic:
 - Concurrent users, cold-start, memory → Scalability & Production Architecture
 - Improvement roadmap item → Continuous Improvement
 - Plugin repo / AI workflow system decisions → Agent Harness & Process Documentation
-- Assessment fit, paradox-platform rewrite → Broader Context
+- Assessment fit, platform rewrite → Broader Context
 
 If the topic already has a Q&A entry: update it rather than duplicating.
 If not discussable: write "No interview prep update — [reason]" and proceed.

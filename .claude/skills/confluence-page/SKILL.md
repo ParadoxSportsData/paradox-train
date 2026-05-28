@@ -1,6 +1,6 @@
 ---
 name: confluence-page
-description: Creates a Confluence page in the paradox-platform workspace (space PDX) nested under the paradox-clock-gate container page, and returns the URL to the calling skill. TRIGGER when: any artifact-generating skill (create-prd, create-tech-requirements, create-design-doc, task-breakdown) needs to create a Confluence page.
+description: Creates a Confluence page in the PDX workspace nested under the paradox-clock-gate container page, and returns the URL to the calling skill. TRIGGER when: any artifact-generating skill (create-prd, create-tech-requirements, create-design-doc, task-breakdown) needs to create a Confluence page.
 ---
 
 ## Overview
@@ -9,7 +9,7 @@ Each artifact skill that creates Confluence pages independently re-derives space
 
 **Iron Law:** Content passed to `confluence_create_page` must be Confluence storage format (HTML-like XHTML). Never pass ADF JSON. Never pass Markdown. The MCP tool's `content` parameter is a string, not an object.
 
-**Organization rule:** All paradox-clock-gate documents nest under the container page (ID: 21397505) at `https://paradox-platform.atlassian.net/wiki/spaces/PDX/pages/21397505/paradox-clock-gate`. Pass `parent_id: "21397505"` on every create call unless creating the container page itself.
+**Organization rule:** All paradox-clock-gate documents nest under the container page (ID: 21397505) at `https://paradoxsportsdata.atlassian.net/wiki/spaces/PDX/pages/21397505/paradox-clock-gate`. Pass `parent_id: "21397505"` on every create call unless creating the container page itself.
 
 ---
 
@@ -208,7 +208,7 @@ N/A — single session. Output is the PAGE URL written in conversation for the c
 ```
 Called by: create-prd, create-tech-requirements, create-design-doc, task-breakdown
 Calls: mcp__paradox-confluence__confluence_create_page (page creation)
-Space: PDX (paradox-platform.atlassian.net)
-Container page: ID 21397505 — https://paradox-platform.atlassian.net/wiki/spaces/PDX/pages/21397505/paradox-clock-gate
+Space: PDX (paradoxsportsdata.atlassian.net)
+Container page: ID 21397505 — https://paradoxsportsdata.atlassian.net/wiki/spaces/PDX/pages/21397505/paradox-clock-gate
 Output: "PAGE URL: [url]" written in conversation for the calling skill to capture
 ```

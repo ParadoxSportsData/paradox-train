@@ -29,7 +29,7 @@ Extract:
 - Contact email
 - GitHub org and repo name
 - Submission format
-- Related project (paradox-platform)
+- Related project (sibling repos)
 
 Do not use session memory for any of these values. If the file does not exist: stop and write "ERROR: project_context.md not found — artifact-context cannot run without it."
 
@@ -67,23 +67,22 @@ Current phase: [value from Step 2] [source: plan file]
 
 ## Document Cross-References
 
-Confluence container page: https://paradox-platform.atlassian.net/wiki/spaces/PDX/pages/21397505/paradox-clock-gate (ID: 21397505) [source: created 2026-05-24]
-PRD: https://paradox-platform.atlassian.net/wiki/spaces/PDX/pages/21364737/paradox-clock-gate+Product+Requirements+Document [source: created 2026-05-24]
-Technical Requirements: https://paradox-platform.atlassian.net/wiki/spaces/PDX/pages/21495810/paradox-clock-gate+Technical+Requirements [source: created 2026-05-24]
-Architecture Design Doc: https://paradox-platform.atlassian.net/wiki/spaces/PDX/pages/21528578/paradox-clock-gate+Architecture+Design+Document [source: created 2026-05-24]
-Task Tracker: https://paradox-platform.atlassian.net/wiki/spaces/PDX/pages/21594113/paradox-clock-gate+Task+Tracker+amp+Milestone+Doc [source: created 2026-05-24]
+Confluence container page: https://paradoxsportsdata.atlassian.net/wiki/spaces/PDX/pages/21397505/paradox-clock-gate (ID: 21397505) [source: created 2026-05-24]
+PRD: https://paradoxsportsdata.atlassian.net/wiki/spaces/PDX/pages/21364737/paradox-clock-gate+Product+Requirements+Document [source: created 2026-05-24]
+Technical Requirements: https://paradoxsportsdata.atlassian.net/wiki/spaces/PDX/pages/21495810/paradox-clock-gate+Technical+Requirements [source: created 2026-05-24]
+Architecture Design Doc: https://paradoxsportsdata.atlassian.net/wiki/spaces/PDX/pages/21528578/paradox-clock-gate+Architecture+Design+Document [source: created 2026-05-24]
+Task Tracker: https://paradoxsportsdata.atlassian.net/wiki/spaces/PDX/pages/21594113/paradox-clock-gate+Task+Tracker+amp+Milestone+Doc [source: created 2026-05-24]
 GitHub repo: https://github.com/ParadoxSportsData/paradox-clock-gate [source: project_context.md]
 
 ## Confluence
 
-Space: PDX (paradox-platform.atlassian.net)
+Space: PDX (paradoxsportsdata.atlassian.net)
 Parent page ID for all new docs: 21397505
 All paradox-clock-gate documents nest under the container page — pass parent_id: 21397505 to confluence-page.
 
 ## Related
 
-Source data: ../paradox-platform/data/raw/ (270 NFL game JSON files, 2011 season) [source: project_context.md]
-Do not modify: ../paradox-platform [source: project_context.md]
+Source data: nfl_data_py import_pbp_data (fetched at training time) [source: project_context.md]
 ```
 
 Any field whose URL has not yet been provided in this session: write "Not yet created" — do not omit the field.

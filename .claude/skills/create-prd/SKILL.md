@@ -34,7 +34,7 @@ Write the returned metadata block in the conversation.
 Write all 7 sections below in order. Each section must name specific Go types, functions, or constraints from CLAUDE.md — not generic product language.
 
 **Section 1 — Problem Statement**
-One paragraph. State: what specific problem clock-gate solves, what `paradox-platform` does wrong (linear scans, no temporal isolation guarantee), and what the forward-fill compiler provides that a scan cannot. Name the actual failure mode being fixed (future-state bleed).
+One paragraph. State: what specific problem clock-gate solves, what the legacy PoC does wrong (linear scans, no temporal isolation guarantee), and what the forward-fill compiler provides that a scan cannot. Name the actual failure mode being fixed (future-state bleed).
 
 **Section 2 — Goals**
 Bulleted list. Each goal is a measurable outcome:
