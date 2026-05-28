@@ -8,6 +8,12 @@ The synthetic data exercises:
   - Game-based 80/20 split (no intra-game leakage)
   - Model training and artifact export
   - The 94% bug regression: down-18 at halftime must be < 0.40 (not 0.94+)
+
+PDX-114 additions:
+  - Feature count sentinel (test_feature_names_count)
+  - extract_features() shape test (test_extract_features_shape)
+  - Era boundary tests using single-arg determine_ot_era()
+  - Feature slot semantics test (test_feature_slot_semantics)
 """
 
 import json
@@ -67,26 +73,103 @@ def _make_play(
 # ---------------------------------------------------------------------------
 
 def test_era_sudden_death():
-    assert determine_ot_era(2011, 1) == OTEra.SUDDEN_DEATH
+    assert determine_ot_era(2011) == OTEra.SUDDEN_DEATH
 
 
 def test_era_modified():
-    assert determine_ot_era(2015, 8) == OTEra.MODIFIED_SHORT
+    assert determine_ot_era(2015) == OTEra.MODIFIED_SHORT
 
 
 def test_era_current():
-    assert determine_ot_era(2022, 1) == OTEra.CURRENT
-    assert determine_ot_era(2024, 19) == OTEra.CURRENT
+    assert determine_ot_era(2022) == OTEra.CURRENT
+    assert determine_ot_era(2024) == OTEra.CURRENT
 
 
 def test_era_boundary_2012():
-    assert determine_ot_era(2011, 17) == OTEra.SUDDEN_DEATH
-    assert determine_ot_era(2012, 1) == OTEra.MODIFIED_SHORT
+    assert determine_ot_era(2011) == OTEra.SUDDEN_DEATH
+    assert determine_ot_era(2012) == OTEra.MODIFIED_SHORT
 
 
 def test_era_boundary_2022():
-    assert determine_ot_era(2021, 18) == OTEra.MODIFIED_SHORT
-    assert determine_ot_era(2022, 1) == OTEra.CURRENT
+    assert determine_ot_era(2021) == OTEra.MODIFIED_SHORT
+    assert determine_ot_era(2022) == OTEra.CURRENT
+
+
+# ---------------------------------------------------------------------------
+# PDX-114: Regression tests — feature pipeline contract
+# ---------------------------------------------------------------------------
+
+def test_feature_names_count():
+    """Sentinel: fails immediately if FEATURE_NAMES grows or shrinks."""
+    assert len(FEATURE_NAMES) == 11, (
+        f"Expected 11 features, got {len(FEATURE_NAMES)}: {FEATURE_NAMES}"
+    )
+
+
+def test_extract_features_shape():
+    """extract_features() on a single valid play produces a (1, 11) feature array."""
+    df = pd.DataFrame([_make_play()])
+    result = extract_features(df)
+    X, _ = features_to_array(result)
+    assert X.shape == (1, 11), f"Expected (1, 11), got {X.shape}"
+
+
+def test_era_pre_2012():
+    assert determine_ot_era(season=2011) == OTEra.SUDDEN_DEATH
+
+
+def test_era_boundary_2012_single_arg():
+    assert determine_ot_era(season=2012) == OTEra.MODIFIED_SHORT
+
+
+def test_era_boundary_2022_single_arg():
+    assert determine_ot_era(season=2022) == OTEra.CURRENT
+
+
+def test_feature_slot_semantics():
+    """Feature vector slots match the declared FEATURE_NAMES order.
+
+    Builds a play with known values and checks each slot directly so that
+    any reordering in extract_features() is caught at test time.
+    """
+    play = _make_play(
+        season=2024,
+        week=1,
+        home_team="LAR",
+        posteam="LAR",   # home possession
+        defteam="BUF",
+        qtr=2,           # regulation — not in OT
+        game_seconds_remaining=1800.0,
+        yardline_100=50.0,
+        down=2.0,
+        ydstogo=10.0,
+        posteam_score=21.0,
+        defteam_score=14.0,
+    )
+    df = pd.DataFrame([play])
+    result = extract_features(df)
+    X, _ = features_to_array(result)
+
+    # Slot 0: score_differential = posteam_score - defteam_score = 21 - 14 = 7
+    assert X[0][0] == 7.0, f"Slot 0 (score_differential): expected 7.0, got {X[0][0]}"
+    # Slot 1: seconds_remaining = game_seconds_remaining = 1800
+    assert X[0][1] == 1800.0, f"Slot 1 (seconds_remaining): expected 1800.0, got {X[0][1]}"
+    # Slot 2: yardline_100 = 50
+    assert X[0][2] == 50.0, f"Slot 2 (yardline_100): expected 50.0, got {X[0][2]}"
+    # Slot 3: down = 2
+    assert X[0][3] == 2.0, f"Slot 3 (down): expected 2.0, got {X[0][3]}"
+    # Slot 4: ydstogo = 10
+    assert X[0][4] == 10.0, f"Slot 4 (ydstogo): expected 10.0, got {X[0][4]}"
+    # Slot 5: is_home_possession = 1 (posteam == home_team)
+    assert X[0][5] == 1.0, f"Slot 5 (is_home_possession): expected 1.0, got {X[0][5]}"
+    # Slots 6-7: OT flags — 0 (not in OT, qtr=2)
+    assert X[0][6] == 0.0, f"Slot 6 (is_sudden_death_active): expected 0.0, got {X[0][6]}"
+    assert X[0][7] == 0.0, f"Slot 7 (is_modified_ot_active): expected 0.0, got {X[0][7]}"
+    # Slots 8-9: era era flags — 2024 is CURRENT, so sudden_death_era=0, modified_era=0
+    assert X[0][8] == 0.0, f"Slot 8 (is_sudden_death_era): expected 0.0, got {X[0][8]}"
+    assert X[0][9] == 0.0, f"Slot 9 (is_modified_era): expected 0.0, got {X[0][9]}"
+    # Slot 10: is_current_era = 1 (season 2024)
+    assert X[0][10] == 1.0, f"Slot 10 (is_current_era): expected 1.0, got {X[0][10]}"
 
 
 # ---------------------------------------------------------------------------
