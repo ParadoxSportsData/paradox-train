@@ -37,9 +37,9 @@ def _parse_args() -> argparse.Namespace:
         "--skip-seasons",
         nargs="*",
         type=int,
-        default=[2017],
+        default=[2020],
         metavar="SEASON",
-        help="Seasons to exclude (default: 2017 — COVID-shortened data quality issues).",
+        help="Seasons to exclude (default: 2020 — COVID-shortened season with data quality issues).",
     )
     return parser.parse_args()
 
